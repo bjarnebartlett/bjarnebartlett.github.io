@@ -1,0 +1,331 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Bjarne Bartlett: Privacy</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="/assets/css/main.css" />
+		<meta name="Author" content="Bjarne Bartlett. University of Hawaii." />
+		<meta name="Keywords" content="Bjarne Bartlett, Bjarne, Bartlett, Bjarne R. Bartlett, Bjarne Robert Bartlett, Bjarne R Bartlett, Science, Communication, Research, Cancer, University of Hawaii, Oahu, Microsatellite Instability, Luis Diaz, Keytruda, Bioinformatics, Johns Hopkins, KTUH, Mikey Kantar" />
+		<meta name="Description" content="I am Bjarne Bartlett, a graduate student in Molecular Biosciences and Bioengineering at the University of Hawaii at Manoa. My research interests are focused on data science and include: plant genetics, novel sequencing technologies, and artificial intelligence. I also manage KTUH, a college radio station, where I host Breakfast with Bjarne and Island Science." />
+		<meta name="DC.title" content="Bjarne Bartlett's Research: Bioinformatics and Data Science at the University of Hawaii focusing on Cancer, Plant Genetics, and Science Communication" />
+	</head>
+
+	<body class="no-sidebar is-preload">
+		<div id="page-wrapper">
+
+			<!-- Header -->
+			<section id="header">
+				<div class="container">
+
+					<!-- Logo -->
+					<h1 id="logo"><a href="/">Bjarne Bartlett PhD</a></h1>
+						<!-- <p>Subtitle</p> -->
+
+					<!-- Nav -->
+					<nav id="nav">
+						<ul>
+							<li><a class="icon fa-user" href="/about"><span>About</span></a></li>
+							<li><a class="icon fa-file" href="/cv" ><span>CV</span></a></li>
+							<li><a class="icon solid fa-globe" href="/teaching" ><span>Teaching</span></a></li>
+							<li><a class="icon fa-chart-bar" href="/research"><span>Research</span></a></li>
+							<li><a class="icon fa-newspaper" href="/outreach"><span>Outreach</span></a></li>
+							<li><a class="icon solid fa-cog" href="https://github.com/bjarnebartlett/bjarnebartlett.github.io/wiki"><span>Wiki</span></a></li>
+							<!--<li><a class="icon solid fa-phone" href="./contact"><span>Contact</span></a></li>-->
+						</ul>
+					</nav>
+				</div>
+			</section>
+			<!-- Main -->
+				<section id="main">
+					<div class="container">
+						<div id="content">
+
+							<div id="exam-clock" class="ec-dark">
+								<div id="ec-note" contenteditable="true" spellcheck="false" data-placeholder="Click to add exam title or end time (optional)"></div>
+								<div id="ec-time">00:00</div>
+								<div id="ec-date"></div>
+
+								<div id="ec-controls">
+									<button type="button" id="ec-fs">Full Screen</button>
+									<button type="button" id="ec-24h">12h</button>
+									<button type="button" id="ec-sec">Seconds: On</button>
+									<button type="button" id="ec-theme">Light Mode</button>
+								</div>
+							</div>
+
+							<style>
+								#exam-clock {
+									display: flex;
+									flex-direction: column;
+									align-items: center;
+									justify-content: center;
+									text-align: center;
+									padding: 3.5rem 1.5rem;
+									border-radius: 12px;
+									font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+									transition: background 0.2s ease, color 0.2s ease;
+									user-select: none;
+								}
+								#exam-clock.ec-dark {
+									background: #0f1115;
+									color: #f4f6f8;
+								}
+								#exam-clock.ec-light {
+									background: #f5f6f8;
+									color: #111317;
+									border: 1px solid #dcdfe4;
+								}
+								#ec-note {
+									font-size: clamp(1.1rem, 2.2vw, 2rem);
+									font-weight: 500;
+									opacity: 0.85;
+									margin-bottom: 1rem;
+									padding: 0.25rem 0.75rem;
+									border-radius: 6px;
+									outline: none;
+									min-width: 12ch;
+									max-width: 90%;
+									user-select: text;
+								}
+								#ec-note:empty::before {
+									content: attr(data-placeholder);
+									opacity: 0.4;
+									font-weight: 400;
+								}
+								#exam-clock:fullscreen #ec-note:empty,
+								#exam-clock:-webkit-full-screen #ec-note:empty {
+									display: none;
+								}
+								#ec-time {
+									font-size: clamp(4rem, 13vw, 11rem);
+									font-weight: 700;
+									line-height: 1.05;
+									letter-spacing: -0.02em;
+									font-variant-numeric: tabular-nums;
+								}
+								#ec-date {
+									font-size: clamp(1rem, 2.2vw, 2rem);
+									opacity: 0.65;
+									margin-top: 0.75rem;
+									font-weight: 400;
+								}
+								#ec-controls {
+									display: flex;
+									flex-wrap: wrap;
+									justify-content: center;
+									gap: 0.5rem;
+									margin-top: 2.25rem;
+									transition: opacity 0.3s ease;
+								}
+								#exam-clock button {
+									all: unset;
+									cursor: pointer;
+									font-size: 0.9rem;
+									font-weight: 600;
+									padding: 0.55rem 1rem;
+									border-radius: 6px;
+									border: 1px solid currentColor;
+									opacity: 0.75;
+									transition: opacity 0.15s ease, transform 0.1s ease;
+								}
+								#exam-clock button:hover {
+									opacity: 1;
+								}
+								#exam-clock button:active {
+									transform: scale(0.97);
+								}
+
+								/* Fullscreen overrides */
+								#exam-clock:fullscreen,
+								#exam-clock:-webkit-full-screen {
+									width: 100vw;
+									height: 100vh;
+									border-radius: 0;
+									border: none;
+									padding: 2rem;
+								}
+								#exam-clock:fullscreen #ec-time,
+								#exam-clock:-webkit-full-screen #ec-time {
+									font-size: clamp(6rem, 19vw, 22rem);
+								}
+								#exam-clock:fullscreen #ec-note,
+								#exam-clock:-webkit-full-screen #ec-note {
+									font-size: clamp(1.5rem, 3.2vw, 3.5rem);
+								}
+								#exam-clock:fullscreen #ec-date,
+								#exam-clock:-webkit-full-screen #ec-date {
+									font-size: clamp(1.3rem, 2.8vw, 2.8rem);
+								}
+								#exam-clock:fullscreen #ec-controls,
+								#exam-clock:-webkit-full-screen #ec-controls {
+									position: fixed;
+									bottom: 1.5rem;
+									opacity: 0.12;
+								}
+								#exam-clock:fullscreen #ec-controls:hover,
+								#exam-clock:-webkit-full-screen #ec-controls:hover {
+									opacity: 1;
+								}
+							</style>
+
+							<script>
+							(function () {
+								const box = document.getElementById("exam-clock");
+								const timeEl = document.getElementById("ec-time");
+								const dateEl = document.getElementById("ec-date");
+								const fsBtn = document.getElementById("ec-fs");
+								const h24Btn = document.getElementById("ec-24h");
+								const secBtn = document.getElementById("ec-sec");
+								const themeBtn = document.getElementById("ec-theme");
+
+								let use24h = false;
+								let showSec = true;
+								let wakeLock = null;
+
+								function update() {
+									const now = new Date();
+									timeEl.textContent = now.toLocaleTimeString([], {
+										hour: "numeric",
+										minute: "2-digit",
+										second: showSec ? "2-digit" : undefined,
+										hour12: !use24h
+									});
+									dateEl.textContent = now.toLocaleDateString([], {
+										weekday: "long",
+										month: "long",
+										day: "numeric",
+										year: "numeric"
+									});
+								}
+
+								async function toggleWakeLock(enable) {
+									if (!("wakeLock" in navigator)) return;
+									try {
+										if (enable && !wakeLock) wakeLock = await navigator.wakeLock.request("screen");
+										else if (!enable && wakeLock) { await wakeLock.release(); wakeLock = null; }
+									} catch (_) {}
+								}
+
+								fsBtn.addEventListener("click", () => {
+									if (!document.fullscreenElement) box.requestFullscreen?.();
+									else document.exitFullscreen?.();
+								});
+
+								document.addEventListener("fullscreenchange", () => {
+									const isFs = document.fullscreenElement === box;
+									fsBtn.textContent = isFs ? "Exit Full Screen" : "Full Screen";
+									toggleWakeLock(isFs);
+								});
+
+								h24Btn.addEventListener("click", () => {
+									use24h = !use24h;
+									h24Btn.textContent = use24h ? "24h" : "12h";
+									update();
+								});
+
+								secBtn.addEventListener("click", () => {
+									showSec = !showSec;
+									secBtn.textContent = showSec ? "Seconds: On" : "Seconds: Off";
+									update();
+								});
+
+								themeBtn.addEventListener("click", () => {
+									const isDark = box.classList.toggle("ec-dark");
+									box.classList.toggle("ec-light", !isDark);
+									themeBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+								});
+
+								update();
+								setInterval(update, 250);
+							})();
+							</script>
+
+						</div>
+					</div>
+				</section>
+
+			<!-- Footer -->
+			<section id="footer">
+				<div class="container">
+					<header>
+						<h2>Questions or comments? <strong>Get in touch:</strong></h2>
+					</header>
+						<div class="col-6 col-12-medium">
+							<section>
+								<p>Dr. Bartlett would love to hear about what other scientists are working on. Feel free to contact him using the platforms below.</p>
+								<div class="row">
+									<div class="col-6 col-12-small">
+										<ul class="icons">
+											<li class="icon solid fa-home">
+												Hale Hall Room 127 <br />
+												2350 Broadhollow Road <br />
+												Farmingdale, NY 11735 <br />
+											</li>
+											<li class="icon solid fa-phone">
+												(934)420-2469
+											</li>
+											<li class="icon solid fa-envelope">
+												<a href="mailto:bartleb@farmingdale.edu">bartleb@farmingdale.edu</a>
+											</li>
+										</ul>
+									</div>
+									<div class="col-6 col-12-small">
+										<ul class="icons">
+											<li class="icon fa-hashtag">
+												<a href="https://bsky.app/profile/bjarnebartlett.com">@bjarnebartlett.com</a>
+											</li>
+											<li class="icon brands fa-linkedin">
+												<a href="https://linkedin.com/in/bjarnebartlett">bjarnebartlett</a>
+											</li>
+											<li class="icon brands fa-github">
+												<a href="https://github.com/bjarnebartlett">bjarnebartlett</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</section>
+						</div>
+					</div>
+				<div id="copyright" class="container">
+					<ul class="links">
+						<li><a href="/privacy/">&copy; <script>document.write(new Date().getFullYear())</script> Bjarne Bartlett</a></li>
+						<li>
+							<script language="Javascript">
+								var dateModified = document.lastModified;
+								mydate = dateModified.slice(0,10);
+								document.write("Last updated: " + mydate);
+							</script>
+						</li>
+					</ul>
+				</div>
+			</section>
+
+
+						</div>
+					</div>
+				<div id="copyright" class="container">
+					<ul class="links">
+						<li><a href="/privacy/">&copy; <script>document.write(new Date().getFullYear())</script> Bjarne Bartlett</a></li>
+						<li>
+							<script language="Javascript">
+								var dateModified = document.lastModified;
+								mydate = dateModified.slice(0,10);
+								document.write("Last updated: " + mydate);
+							</script>
+						</li>
+					</ul>
+				</div>
+			</section>
+		</div>
+
+		<!-- Scripts -->
+			<script src="/assets/js/jquery.min.js"></script>
+			<script src="/assets/js/jquery.dropotron.min.js"></script>
+			<script src="/assets/js/browser.min.js"></script>
+			<script src="/assets/js/breakpoints.min.js"></script>
+			<script src="/assets/js/util.js"></script>
+			<script src="/assets/js/main.js"></script>
+
+	</body>
+</html>
